@@ -1,0 +1,1107 @@
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+body{
+
+    margin:0;
+    padding:0;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+    background:#2a0008;
+
+    font-family:
+    "Poppins",
+    sans-serif;
+
+    position:relative;
+
+    color:white;
+}
+
+/* =========================================
+   RED GLOW BACKGROUND
+========================================= */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        circle at 15% 20%,
+        rgba(255,70,120,.25) 0px,
+        rgba(255,70,120,.08) 40px,
+        transparent 90px
+    ),
+
+    radial-gradient(
+        circle at 80% 10%,
+        rgba(255,80,130,.20) 0px,
+        rgba(255,80,130,.07) 30px,
+        transparent 80px
+    ),
+
+    radial-gradient(
+        circle at 50% 40%,
+        rgba(255,90,140,.15) 0px,
+        rgba(255,90,140,.05) 50px,
+        transparent 100px
+    ),
+
+    radial-gradient(
+        circle at 10% 80%,
+        rgba(255,60,110,.20) 0px,
+        rgba(255,60,110,.05) 40px,
+        transparent 90px
+    ),
+
+    radial-gradient(
+        circle at 90% 70%,
+        rgba(255,90,150,.20) 0px,
+        rgba(255,90,150,.05) 50px,
+        transparent 100px
+    );
+
+    filter:blur(25px);
+
+    animation:
+    bgMove 12s ease-in-out infinite alternate;
+
+    z-index:-2;
+}
+
+/* =========================================
+   BLURRY HEARTS RAIN
+========================================= */
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:-1;
+
+    overflow:hidden;
+
+    background-image:
+
+    radial-gradient(
+        circle,
+        rgba(255,70,120,.14) 0px,
+        transparent 55px
+    ),
+
+    radial-gradient(
+        circle,
+        rgba(255,70,120,.10) 0px,
+        transparent 40px
+    ),
+
+    radial-gradient(
+        circle,
+        rgba(255,255,255,.06) 0px,
+        transparent 25px
+    ),
+
+    radial-gradient(
+        circle,
+        rgba(255,70,120,.12) 0px,
+        transparent 50px
+    ),
+
+    radial-gradient(
+        circle,
+        rgba(255,255,255,.04) 0px,
+        transparent 18px
+    ),
+
+    radial-gradient(
+        circle,
+        rgba(255,70,120,.10) 0px,
+        transparent 45px
+    );
+
+    background-size:
+
+    220px 220px,
+    180px 180px,
+    140px 140px,
+    260px 260px,
+    120px 120px,
+    200px 200px;
+
+    background-position:
+
+    10% 0%,
+    80% 20%,
+    50% 40%,
+    20% 70%,
+    70% 85%,
+    95% 50%;
+
+    filter:blur(1px);
+
+    opacity: 0.9;
+
+    animation:
+    romanticRain 18s linear infinite;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes bgMove{
+
+    from{
+
+        transform:
+        scale(1)
+        translateY(0);
+    }
+
+    to{
+
+        transform:
+        scale(1.08)
+        translateY(-20px);
+    }
+}
+
+@keyframes romanticRain{
+
+    from{
+
+        background-position:
+
+        10% -200px,
+        80% -100px,
+        50% -300px,
+        20% -150px,
+        70% -250px,
+        95% -180px;
+    }
+
+    to{
+
+        background-position:
+
+        10% 1200px,
+        80% 1300px,
+        50% 1400px,
+        20% 1250px,
+        70% 1350px,
+        95% 1280px;
+    }
+}
+/* ==========================================
+   SECTIONS
+========================================== */
+
+#terminal-section{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+}
+
+#cake-section,
+#scrapbook-section,
+#loading-section,
+#message-section{
+
+    display:none;
+
+    min-height:100vh;
+}
+
+/* ==========================================
+   TERMINAL
+========================================== */
+
+.terminal-window{
+
+    width:min(950px,95vw);
+
+    background:#090909;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    border:
+    1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+    0 0 40px rgba(0,0,0,.8),
+    0 0 100px rgba(0,0,0,.6);
+}
+
+.terminal-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:14px 18px;
+
+    background:#141414;
+
+    border-bottom:
+    1px solid rgba(255,255,255,.06);
+}
+
+.terminal-btn{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+}
+
+.btn-red{
+    background:#ff5f56;
+}
+
+.btn-yellow{
+    background:#ffbd2e;
+}
+
+.btn-green{
+    background:#27c93f;
+}
+
+.terminal-title{
+
+    margin-left:10px;
+
+    font-size:13px;
+
+    opacity:.7;
+}
+
+.terminal-body{
+
+    padding:25px;
+
+    min-height:340px;
+
+    font-family:
+    Consolas,
+    monospace;
+
+    line-height:1.7;
+
+    color:#00ff88;
+}
+
+.terminal-line{
+
+    margin-bottom:8px;
+}
+
+.prompt-user{
+
+    color:#58a6ff;
+}
+
+.prompt-path{
+
+    color:#00ff88;
+}
+
+.cursor{
+
+    display:inline-block;
+
+    width:10px;
+
+    animation:
+    blink .8s infinite;
+}
+
+@keyframes blink{
+
+    50%{
+        opacity:0;
+    }
+}
+
+/* ==========================================
+   SPECIAL MESSAGE
+========================================== */
+
+.special-message{
+
+    margin-top:30px;
+
+    text-align:center;
+
+    max-width:700px;
+
+    font-size:20px;
+
+    line-height:1.8;
+
+    opacity:0;
+
+    transition:.8s;
+}
+
+.special-message.show{
+
+    opacity:1;
+}
+
+/* ==========================================
+   OPEN BUTTON
+========================================== */
+
+.open-btn-container{
+
+    margin-top:35px;
+
+    opacity:0;
+
+    transition:.6s;
+}
+
+.open-btn-container.show{
+
+    opacity:1;
+}
+
+.open-btn{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:
+    16px 42px;
+
+    border-radius:15px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    background:white;
+
+    color:black;
+
+    transition:.3s;
+}
+
+.open-btn:hover{
+
+    transform:
+    translateY(-3px);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+    .terminal-body{
+
+        font-size:14px;
+
+        padding:18px;
+    }
+
+    .special-message{
+
+        font-size:16px;
+    }
+
+    .open-btn{
+
+        width:220px;
+    }
+}/* ==========================================
+   CAKE SECTION
+========================================== */
+
+#cake-section{
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:25px;
+
+    padding:80px 20px;
+}
+
+.make-wish-text{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    text-align:center;
+
+    margin-bottom:10px;
+
+    text-shadow:
+    0 0 20px rgba(255,255,255,.3);
+}
+
+.cake-container{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    cursor:pointer;
+}
+
+.cake-wrapper{
+
+    transition:1s ease;
+}
+
+.cake-wrapper.cut{
+
+    transform:
+    scale(.95)
+    rotate(-2deg);
+}
+
+.cake-svg{
+
+    width:320px;
+
+    max-width:90vw;
+
+    height:auto;
+
+    filter:
+    drop-shadow(
+        0 15px 30px
+        rgba(0,0,0,.35)
+    );
+}
+
+.candle-flame{
+
+    animation:
+    flameFlicker
+    .8s infinite alternate;
+}
+
+@keyframes flameFlicker{
+
+    from{
+
+        transform:
+        scale(1);
+    }
+
+    to{
+
+        transform:
+        scale(1.15);
+    }
+}
+
+.cut-hint{
+
+    margin-top:15px;
+
+    font-size:15px;
+
+    opacity:.8;
+
+    letter-spacing:1px;
+}
+
+/* ==========================================
+   SCRAPBOOK
+========================================== */
+
+#scrapbook-section{
+
+    flex-direction:column;
+
+    align-items:center;
+
+    padding:100px 20px;
+}
+
+.scrapbook-title{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    text-align:center;
+
+    max-width:900px;
+
+    margin-bottom:60px;
+
+    line-height:1.4;
+}
+
+.photos-grid{
+
+    width:100%;
+
+    max-width:1200px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(220px,1fr)
+    );
+
+    gap:30px;
+}
+
+.photo-card{
+
+    perspective:1000px;
+
+    cursor:pointer;
+}
+
+.card-inner{
+
+    position:relative;
+
+    width:100%;
+
+    height:320px;
+
+    transition:
+    transform .8s;
+
+    transform-style:
+    preserve-3d;
+}
+
+.photo-card.flipped .card-inner{
+
+    transform:
+    rotateY(180deg);
+}
+
+.card-front,
+.card-back{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    backface-visibility:hidden;
+}
+
+.card-front{
+
+    background:white;
+}
+
+.card-front img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+}
+
+.card-back{
+
+    background:
+    rgba(255,255,255,.15);
+
+    backdrop-filter:
+    blur(20px);
+
+    color:white;
+
+    padding:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    line-height:1.7;
+
+    transform:
+    rotateY(180deg);
+}
+
+/* ==========================================
+   LOADING SECTION
+========================================== */
+
+#loading-section{
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+}
+
+.loading-card{
+
+    width:min(
+        700px,
+        95vw
+    );
+
+    background:
+    rgba(255,255,255,.1);
+
+    backdrop-filter:
+    blur(20px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    text-align:center;
+}
+
+.loading-card h2{
+
+    margin-bottom:25px;
+
+    font-size:32px;
+}
+
+.loading-bar{
+
+    margin-bottom:25px;
+
+    font-family:
+    Consolas,
+    monospace;
+
+    color:#00ff88;
+}
+
+.loading-card p{
+
+    margin:10px 0;
+
+    opacity:.8;
+}
+
+/* ==========================================
+   FINAL MESSAGE
+========================================== */
+
+#message-section{
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:80px 20px;
+}
+
+.message-card{
+
+    width:min(
+        850px,
+        95vw
+    );
+
+    background:
+    rgba(255,255,255,.12);
+
+    backdrop-filter:
+    blur(25px);
+
+    border-radius:30px;
+
+    padding:50px;
+
+    text-align:center;
+}
+
+.message-emoji{
+
+    font-size:55px;
+
+    display:block;
+
+    margin-bottom:20px;
+}
+
+.message-title{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    margin-bottom:30px;
+}
+
+.message-body{
+
+    font-size:20px;
+
+    line-height:2;
+}
+
+.message-signature{
+
+    margin-top:30px;
+
+    font-size:20px;
+
+    opacity:.85;
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+    .make-wish-text{
+
+        font-size:30px;
+    }
+
+    .scrapbook-title{
+
+        font-size:28px;
+    }
+
+    .message-title{
+
+        font-size:28px;
+    }
+
+    .message-body{
+
+        font-size:16px;
+    }
+
+    .card-inner{
+
+        height:280px;
+    }
+
+    .loading-card{
+
+        padding:25px;
+    }
+}
+.cake-wrapper.cut{
+
+    transform: scale(0.98);
+}
+
+.cake-wrapper.cut .cake-svg{
+
+    animation: cakeShake .4s ease;
+}
+
+@keyframes cakeShake{
+
+    0%{transform:rotate(0deg);}
+    25%{transform:rotate(-1deg);}
+    50%{transform:rotate(1deg);}
+    75%{transform:rotate(-1deg);}
+    100%{transform:rotate(0deg);}
+}
+/* =========================================
+   PASSCODE
+========================================= */
+
+#passcode-section{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+}
+
+.passcode-box{
+
+    width:100%;
+
+    max-width:1100px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    border:
+    1px solid
+    rgba(255,255,255,.08);
+
+    backdrop-filter:
+    blur(20px);
+
+    border-radius:35px;
+
+    padding:40px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:50px;
+}
+
+/* الصورة */
+
+.pass-photo{
+
+    flex:1;
+
+    text-align:center;
+}
+
+.pass-photo img{
+
+    width:320px;
+
+    height:420px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    border:8px solid white;
+
+    box-shadow:
+    0 10px 40px
+    rgba(0,0,0,.4);
+}
+
+.pass-photo h2{
+
+   margin-top:20px;
+
+    color:#ffd1dc;
+
+    font-size:42px;
+
+    font-family:
+    'Pacifico',
+    cursive;
+
+    text-shadow:
+    0 0 15px
+    rgba(255,120,170,.6);
+}
+
+/* الجزء اليمين */
+
+.pass-area{
+
+    flex:1;
+
+    text-align:center;
+}
+
+.pass-area h1{
+
+    font-size:42px;
+
+    margin-bottom:30px;
+
+    color:#ffe0ea;
+}
+
+/* شاشة الباس */
+
+#passDisplay{
+
+    width:260px;
+
+    height:75px;
+
+    margin:auto;
+
+    margin-bottom:35px;
+
+    border-radius:18px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    border:
+    1px solid
+    rgba(255,255,255,.12);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:38px;
+
+    letter-spacing:8px;
+
+    color:white;
+}
+
+/* الأزرار */
+
+.pass-buttons{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,85px);
+
+    gap:18px;
+
+    justify-content:center;
+}
+
+.pass-buttons button{
+
+    width:85px;
+
+    height:85px;
+
+    border:none;
+
+    border-radius:50%;
+
+    font-size:30px;
+
+    color:white;
+
+    cursor:pointer;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:
+    blur(10px);
+
+    transition:.25s;
+}
+
+.pass-buttons button:hover{
+
+    transform:
+    scale(1.08);
+
+    background:
+    rgba(255,255,255,.18);
+}
+@media (max-width:768px){
+
+    #passDisplay{
+        width:80%;
+        max-width:250px;
+    }
+
+    .passcode-btn{
+
+        width:65px;
+        height:65px;
+
+        font-size:22px;
+    }
+
+    .passcode-buttons{
+
+        gap:10px;
+    }
+
+}
+@media (max-width:768px){
+
+    #passcode-section{
+
+        flex-direction:column;
+
+        padding:20px;
+
+    }
+
+    .passcode-box{
+
+        width:100%;
+
+        max-width:350px;
+
+    }
+
+}
+@media (max-width:768px){
+
+.passcode-box{
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+}

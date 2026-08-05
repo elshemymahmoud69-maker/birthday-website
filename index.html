@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Maloka ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+
+    <div class="rainbow-bg"></div>
+
+    <!-- MUSIC -->
+
+    <audio id="bgMusic" loop>
+        <source src="music/song.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- =========================================
+     PASSCODE SCREEN
+========================================= -->
+
+<section id="passcode-section">
+
+    <div class="passcode-box">
+
+        <!-- الصورة -->
+
+        <div class="pass-photo">
+
+            <!-- حط صورة صاحبتك هنا -->
+
+            <img src="images/her.jpg">
+
+            <h2>
+                Happy Birthday ❤️
+            </h2>
+
+        </div>
+
+        <!-- الباسكود -->
+
+        <div class="pass-area">
+
+            <h1>
+                Enter Passcode
+            </h1>
+
+            <div id="passDisplay">
+
+                _ _ / _ _
+
+            </div>
+
+            <div class="pass-buttons">
+
+                <button onclick="addNumber('1')">1</button>
+                <button onclick="addNumber('2')">2</button>
+                <button onclick="addNumber('3')">3</button>
+
+                <button onclick="addNumber('4')">4</button>
+                <button onclick="addNumber('5')">5</button>
+                <button onclick="addNumber('6')">6</button>
+
+                <button onclick="addNumber('7')">7</button>
+                <button onclick="addNumber('8')">8</button>
+                <button onclick="addNumber('9')">9</button>
+
+                <button onclick="clearPass()">
+                    ✖
+                </button>
+
+                <button onclick="addNumber('0')">
+                    0
+                </button>
+
+                <button onclick="checkPass()">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- ============================================
+         TERMINAL
+    ============================================ -->
+
+    <section id="terminal-section">
+
+        <div class="terminal-window">
+
+            <div class="terminal-header">
+
+                <div class="terminal-btn btn-red"></div>
+                <div class="terminal-btn btn-yellow"></div>
+                <div class="terminal-btn btn-green"></div>
+
+                <span class="terminal-title">
+                    bash — birthday.sh
+                </span>
+
+            </div>
+
+            <div class="terminal-body" id="terminalBody">
+
+            </div>
+
+        </div>
+
+        <div class="special-message" id="specialMessage">
+
+            <p id="specialText"></p>
+
+        </div>
+
+        <div class="open-btn-container" id="openBtnContainer">
+
+            <button class="open-btn" onclick="scrollToCake()">
+
+                [ OPEN ]
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ============================================
+         CAKE SECTION
+    ============================================ -->
+
+    <section id="cake-section">
+
+        <div class="make-wish-text">
+
+            ✨ Make a Wish ✨
+
+        </div>
+
+        <div class="cake-container"
+             id="cakeContainer"
+             onclick="cutCake()">
+
+            <div class="cake-wrapper"
+                 id="cakeWrapper">
+
+                <!-- SVG Cake -->
+
+                <svg class="cake-svg"
+                     width="300"
+                     height="280"
+                     viewBox="0 0 300 280">
+
+<!-- Bottom Layer -->
+<ellipse cx="150" cy="230" rx="120" ry="20" fill="#c0392b" opacity="0.3"/>
+<rect x="30" y="180" width="240" height="55" rx="8" fill="#e74c3c"/>
+<rect x="30" y="180" width="240" height="20" rx="8" fill="#c0392b" opacity="0.4"/>
+<path d="M30,180 Q50,165 70,180 Q90,165 110,180 Q130,165 150,180
+         Q170,165 190,180 Q210,165 230,180 Q250,165 270,180"
+      fill="none" stroke="white" stroke-width="8" stroke-linecap="round"/>
+
+<!-- Middle Layer -->
+<ellipse cx="150" cy="175" rx="100" ry="16" fill="#8e44ad" opacity="0.3"/>
+<rect x="50" y="130" width="200" height="50" rx="8" fill="#9b59b6"/>
+<rect x="50" y="130" width="200" height="18" rx="8" fill="#8e44ad" opacity="0.4"/>
+<path d="M50,130 Q70,115 90,130 Q110,115 130,130 Q150,115 170,130
+         Q190,115 210,130 Q230,115 250,130"
+      fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/>
+
+<!-- Top Layer -->
+<ellipse cx="150" cy="125" rx="75" ry="12" fill="#2980b9" opacity="0.3"/>
+<rect x="75" y="85" width="150" height="45" rx="8" fill="#3498db"/>
+<rect x="75" y="85" width="150" height="15" rx="8" fill="#2980b9" opacity="0.4"/>
+<path d="M75,85 Q95,70 115,85 Q135,70 155,85
+         Q175,70 195,85 Q215,70 225,85"
+      fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+
+<!-- Decorations -->
+<circle cx="80" cy="205" r="5" fill="#f1c40f"/>
+<circle cx="110" cy="200" r="4" fill="#2ecc71"/>
+<circle cx="150" cy="207" r="5" fill="#f1c40f"/>
+<circle cx="190" cy="200" r="4" fill="#e74c3c"/>
+<circle cx="220" cy="205" r="5" fill="#2ecc71"/>
+
+<!-- Candle 1 -->
+<rect x="105" y="60" width="12" height="30" rx="3" fill="#e74c3c"/>
+<g id="flame1"
+   class="candle-flame">
+  <ellipse cx="111" cy="54" rx="5" ry="8" fill="#f39c12"/>
+</g>
+
+<!-- Candle 2 -->
+<rect x="144" y="55" width="12" height="32" rx="3" fill="#9b59b6"/>
+<g id="flame2"
+   class="candle-flame">
+  <ellipse cx="150" cy="49" rx="5" ry="8" fill="#f39c12"/>
+</g>
+
+<!-- Candle 3 -->
+<rect x="183" y="60" width="12" height="30" rx="3" fill="#2ecc71"/>
+<g id="flame3"
+   class="candle-flame">
+  <ellipse cx="189" cy="54" rx="5" ry="8" fill="#f39c12"/>
+</g>
+
+<line id="cutLine"
+      x1="150"
+      y1="50"
+      x2="150"
+      y2="240"
+      stroke="rgba(255,255,255,0)"
+      stroke-width="2"
+      stroke-dasharray="8,4"/>
+                    <!-- هنحطه في النسخة الجاية -->
+
+                </svg>
+
+            </div>
+
+            <div class="cut-hint" id="cutHint">
+
+                🍰 Tap The Cake Pretty Girl ❤️
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ============================================
+         PHOTOS
+    ============================================ -->
+
+    <section id="scrapbook-section">
+
+        <div class="scrapbook-title">
+
+            The Most Beautiful Thing
+            My Eyes Have Ever Seen ✨
+
+        </div>
+
+        <div class="photos-grid"
+             id="photosGrid">
+
+        </div>
+
+    </section>
+
+    <!-- ============================================
+         LOADING FINAL MESSAGE
+    ============================================ -->
+
+    <section id="loading-section">
+
+        <div class="loading-card">
+
+            <h2>
+
+                Loading Final Message...
+
+            </h2>
+
+            <div class="loading-bar">
+
+                ███████████████ 100%
+
+            </div>
+
+            <p>
+
+                Decrypting feelings...
+
+            </p>
+
+            <p>
+
+                Loading memories...
+
+            </p>
+
+            <p>
+
+                Preparing something special...
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ============================================
+         BIG MESSAGE
+    ============================================ -->
+
+    <section id="message-section">
+
+        <div class="message-card">
+
+            <span class="message-emoji">
+
+                💌
+
+            </span>
+
+            <div class="message-title">
+
+                Happy Birthday Maloka ❤️
+
+            </div>
+
+            <div class="message-body">
+
+المهم بقي يا احلي ملوكه انا حبيت اقولك انك انتي بجد احلي واجمل حاجه حصلت ف حياتي من غير اي مبالغة احنا اتخانقنا كتير وحصل حجات كتير بس ف الاخر مش بيبقي لينا غير بعض وعامة انتي الطف حاجه حصلت ف ربنا يديمك بقي بجد 
+شكرا ليكي ف كل مره دعمتيني فيها ممتن لوجودك وانا كمان هفضل اكبر داعم ليكي وهفضل معاكي علطول ف المره قبل الحلوه اكيد وصدقيني هفضل طول الوقت اخاف عليكي لانك مش مجرد حد ف حياتي كدا وخلاص لا انتي اهم حد فعلا ف حياتي 
+
+
+                <br><br>
+بحب كل الاوقات اللي بينا بحب رخامتك وبحب ارخم عليكي عايزك تعرفي ان مهمها حصل انا محبتش ولا هحب ادك 
+انتي اسبشيال بالنسبالي انتي غير اي حد ممكن يكون دخل حياتي انا عامة بجد بتمنالك كل الخير من كل قلبي 
+وانا ف ضهرك ودايما معاكي لو احتجتيني ف اي وقت انا معاكي بجد 
+            
+
+                <br><br>
+
+انتي اغلي شيئ حصلي برغم كل اللي مرينا بيه انتي هتفضلي مميزه عندي وغاليه عندي جدا 
+عايز اقولك كل سنة وانتي اجمل واحلي ملوكة ف الدنيا السنه دي ان شاء الله تبقي احلي سنة بالنسبالك وان شاء الله تبقي احلي واشطر مهندسه ف الدنيا
+بتمنالك التوفيك كدا وان شاء الله فعلا اشوفك اشطر مهندسه بجد انتي شاطرة جدا واد كل شيئ صعب بجد انا فخور بيكي اوي والله وعايزك تثقي ف نفسك انك فعلا ادها انتي هتبقي اشطر مهندسه بجد ف الدنيا انا واثق فيكي وف شطارتك ربنا يوفقك يا رب
+                <br><br>
+
+كل سنة وانتي دايما معاكي اللي بتحبيهم وبيحبوكي ويا رب كل اللي جي يبقي سهل معاكي 
+وان شاء الله تبقي ناجحه ف حياتك وكل سنه واحنا دايما مع بعض كدا يا رب ♥️♥️♥️♥️🎂🎂
+                <br><br>
+
+                Happy Birthday ya Malokty ❤️
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
